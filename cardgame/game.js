@@ -369,6 +369,7 @@
     state.selectedHand = [];
     state.selectedAttacker = null;
     state.selectedSpell = null;
+    allUnits(state.players[state.active]).forEach((card) => { card.attacked = false; });
     setStatus(`Turno do Jogador ${state.active}. Você tem duas ações.`);
     render();
   }
