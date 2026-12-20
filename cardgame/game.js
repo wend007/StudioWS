@@ -40,6 +40,7 @@
     selectedHand: [],
     selectedAttacker: null,
     selectedSpell: null,
+    placedThisAction: false,
     winner: null
   };
 
@@ -47,7 +48,7 @@
     const deck = [];
     CARD_LIBRARY.forEach((template) => {
       for (let copy = 0; copy < template.copies; copy += 1) {
-        deck.push({ ...template, id: `p${id}-${template.key}-${copy + 1}-${crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`, owner: id });
+        deck.push({ ...template, id: `p${id}-${template.key}-${copy + 1}-${crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`, owner: id, maxDef: template.def });
       }
     });
     return {
@@ -111,6 +112,7 @@
     state.selectedHand = [];
     state.selectedAttacker = null;
     state.selectedSpell = null;
+    state.placedThisAction = false;
     setStatus(message);
     checkWinner();
     render();
@@ -167,6 +169,7 @@
     if (!cards.length) return setStatus("Selecione ao menos uma carta de combate ou suporte.");
     if (cards.some((card) => !isPlaceable(card))) return setStatus("Combate e suporte são posicionados no campo. Use as outras categorias com “Usar carta”.");
     state.mode = "place";
+    state.placedThisAction = false;
     setStatus("Clique nos espaços vazios da sua linha frontal ou retaguarda. Cada carta selecionada ocupa um espaço.");
     render();
   }
@@ -177,6 +180,7 @@
       return setStatus("Selecione somente cartas de armadilha.");
     }
     state.mode = "trap";
+    state.placedThisAction = false;
     setStatus("Clique nos espaços vazios da linha de armadilhas.");
     render();
   }
@@ -191,6 +195,7 @@
     if (row === "traps" && card.type !== "trap") return setStatus("Somente armadilhas podem ocupar esta linha.");
     if (row !== "traps" && !isPlaceable(card)) return setStatus("Somente cartas de combate ou suporte podem ocupar este espaço.");
     targetArray[index] = card;
+    state.placedThisAction = true;
     player.hand = player.hand.filter((item) => item.id !== card.id);
     state.selectedHand = state.selectedHand.filter((id) => id !== card.id);
     const remaining = getSelectedCards();
@@ -249,7 +254,8 @@
         removeUnitIfDestroyed(targetOwner, row, index);
       }
     } else if (card.effect === "repair") {
-      target.def = Math.min(target.maxDef || target.def + 2, target.def + 2);
+      const maximumDef = (target.maxDef ?? target.def) + (target.equipment?.defBonus || 0);
+      target.def = Math.min(maximumDef, target.def + 2);
     } else if (card.effect === "weaken") {
       target.atkPenalty = (target.atkPenalty || 0) - 2;
     }
@@ -540,12 +546,17 @@
     $("#attack").disabled = state.actions === 0 || state.mode !== null || state.round === 1 || state.hasAttacked || !canAttack(state.selectedAttacker, active);
     $("#pass-action").disabled = state.actions === 0 || state.mode !== null;
     $("#end-turn").disabled = state.actions !== 0 || state.winner !== null;
+    document.querySelectorAll(".cancel-action").forEach((button) => button.remove());
     if (state.mode === "place" || state.mode === "trap" || state.mode === "equip" || state.mode === "magic" || state.mode === "attack") {
       const cancel = document.createElement("button");
-      cancel.className = "action-button subtle-action";
+      cancel.className = "action-button subtle-action cancel-action";
       cancel.type = "button";
       cancel.textContent = "Cancelar ação";
       cancel.addEventListener("click", () => {
+        if (state.placedThisAction) {
+          spendAction("Você cancelou o posicionamento após colocar cartas. A ação foi consumida.");
+          return;
+        }
         state.mode = null;
         state.selectedSpell = null;
         setStatus("Ação cancelada. Nenhuma ação foi consumida.");
@@ -578,6 +589,7 @@
     state.selectedHand = [];
     state.selectedAttacker = null;
     state.selectedSpell = null;
+    state.placedThisAction = false;
     state.winner = null;
     $("#game-overlay").hidden = true;
     setStatus("Partida reiniciada. Jogador 1: selecione suas cartas.");
