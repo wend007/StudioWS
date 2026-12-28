@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -64,45 +66,7 @@
           <h2>Projetos em destaque<span>.</span></h2>
           <p class="section-intro">Ideias em diferentes estágios: algumas prontas para explorar, outras ainda evoluindo.</p>
         </div>
-        <div class="project-actions">
-          <span class="project-count">03 projetos</span>
-          <button class="primary-button add-project-button" type="button" aria-expanded="false" aria-controls="project-form">
-            Adicionar projeto <span aria-hidden="true">+</span>
-          </button>
-        </div>
-      </div>
 
-      <form class="project-form" id="project-form" hidden>
-        <div class="form-heading">
-          <div>
-            <p class="eyebrow">NOVO PROJETO</p>
-            <h3>O que você criou?</h3>
-          </div>
-          <p>Este cadastro salva os projetos apenas neste navegador.</p>
-        </div>
-        <div class="form-fields">
-          <label>
-            Nome do projeto
-            <input name="name" type="text" maxlength="60" placeholder="Ex.: Meu site pessoal" required>
-          </label>
-          <label>
-            Categoria ou tecnologias
-            <input name="category" type="text" maxlength="60" placeholder="Ex.: HTML · CSS · JavaScript" required>
-          </label>
-          <label class="description-field">
-            Descrição
-            <textarea name="description" rows="3" maxlength="180" placeholder="Conte um pouco sobre o projeto" required></textarea>
-          </label>
-          <label class="link-field">
-            Link do projeto <span>(opcional)</span>
-            <input name="link" type="url" placeholder="https://">
-          </label>
-        </div>
-        <div class="form-footer">
-          <p class="form-message" role="status" aria-live="polite"></p>
-          <button class="primary-button" type="submit">Salvar projeto <span aria-hidden="true">↗</span></button>
-        </div>
-      </form>
 
       <div class="project-grid" aria-live="polite"></div>
       <p class="projects-note"><span aria-hidden="true">✳</span> Projetos novos, ideias em teste e experiências em evolução.</p>
