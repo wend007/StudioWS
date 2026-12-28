@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Administração | StudioWS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="topbar">
+    <a class="logo" href="index.html">Studio<span>WS</span><i>.</i></a>
+    <span class="admin-tag">ÁREA RESTRITA</span>
+    <a class="header-link" href="index.html">Voltar ao site ↗</a>
+  </header>
+  <main class="admin-main">
+    <section class="admin-login" id="login-panel">
+      <p class="eyebrow">STUDIOWS / ADMIN</p>
+      <h1>Acesso administrativo<span>.</span></h1>
+      <p class="admin-description">Entre com a conta autorizada para gerenciar os projetos publicados.</p>
+      <form id="login-form" class="login-form">
+        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Entrar <span>↗</span></button>
+        <p class="admin-message" id="login-message" role="alert"></p>
+      </form>
+      <p class="security-note">Cadastro de contas desativado. Somente usuários autorizados pelo administrador do Supabase podem entrar.</p>
+    </section>
+
+    <section class="admin-dashboard" id="dashboard-panel" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">PAINEL / CONTEÚDO</p>
+          <h1>Gerenciar projetos<span>.</span></h1>
+          <p class="admin-description" id="signed-user"></p>
+        </div>
+        <button class="secondary-button" id="logout-button" type="button">Sair da conta</button>
+      </div>
+
+      <form id="project-editor" class="project-editor">
+        <input type="hidden" name="id">
+        <h2 id="editor-title">Adicionar projeto</h2>
+        <div class="editor-grid">
+          <label>Nome<input name="name" maxlength="60" required></label>
+          <label>Categoria<input name="category" maxlength="60" required></label>
+          <label class="wide">Descrição<textarea name="description" rows="3" maxlength="180" required></textarea></label>
+          <label>Tipo<input name="type" maxlength="30" value="PROJETO"></label>
+          <label>Link<input name="link" type="url" placeholder="https://"></label>
+        </div>
+        <div class="editor-actions">
+          <button class="primary-button" type="submit">Salvar projeto <span>↗</span></button>
+          <button class="secondary-button" id="cancel-edit" type="button" hidden>Cancelar edição</button>
+        </div>
+        <p class="admin-message" id="editor-message" role="status"></p>
+      </form>
+      <div class="managed-projects">
+        <div class="managed-heading"><h2>Projetos publicados</h2><span id="managed-count"></span></div>
+        <div id="managed-list" class="managed-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="logo" href="index.html">Studio<span>WS</span><i>.</i></a>
+    <p>Painel privado de conteúdo.</p>
+    <span>© 2026 StudioWS</span>
+  </footer>
+</body>
+</html>
