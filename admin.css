@@ -1,0 +1,51 @@
+.admin-page { min-height: 100vh; display: flex; flex-direction: column; }
+.admin-tag { color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; }
+.admin-main { width: min(100% - 48px, 980px); margin: auto; padding: 72px 0 100px; flex: 1; }
+.admin-login { width: min(100%, 470px); margin: 35px auto; padding: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.admin-login h1, .dashboard-heading h1 { margin-top: 12px; font: 600 clamp(2rem, 5vw, 3rem)/1.1 var(--font-display); letter-spacing: -.06em; }
+.admin-login h1 span, .dashboard-heading h1 span { color: var(--accent); }
+.admin-description { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+.login-form { display: grid; gap: 17px; margin-top: 28px; }
+.login-form label, .editor-grid label { display: grid; gap: 7px; font-size: .84rem; font-weight: 600; }
+.login-form input, .editor-grid input, .editor-grid textarea {
+  width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--background); color: var(--text); font: inherit; font-size: .9rem;
+}
+.login-form input:focus-visible, .editor-grid input:focus-visible, .editor-grid textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.login-form .primary-button { margin-top: 5px; }
+.admin-message { min-height: 1.3em; color: #9a4b3d; font-size: .83rem; }
+.security-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; }
+.admin-dashboard[hidden], .admin-login[hidden] { display: none; }
+.dashboard-heading, .managed-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.secondary-button {
+  padding: 11px 16px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--surface); color: var(--text); font-size: .84rem; font-weight: 700; cursor: pointer;
+}
+.secondary-button:hover { border-color: var(--accent); color: var(--accent); }
+.project-editor { margin-top: 36px; padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.project-editor h2, .managed-heading h2 { font: 600 1.35rem var(--font-display); letter-spacing: -.03em; }
+.editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; margin-top: 20px; }
+.editor-grid .wide { grid-column: 1 / -1; }
+.editor-grid textarea { resize: vertical; }
+.editor-actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.editor-actions .primary-button { margin: 0; }
+.managed-projects { margin-top: 45px; }
+.managed-heading { margin-bottom: 16px; }
+.managed-heading > span { color: var(--muted); font-size: .8rem; }
+.managed-list { display: grid; gap: 12px; }
+.managed-item { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.managed-item h3 { font: 600 1rem var(--font-display); }
+.managed-item p { margin-top: 4px; color: var(--muted); font-size: .78rem; }
+.managed-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.managed-actions button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; cursor: pointer; font-size: .78rem; }
+.managed-actions button:hover { border-color: var(--accent); color: var(--accent); }
+.managed-actions .delete-button:hover { border-color: #b45c4b; color: #a34032; }
+@media (max-width: 600px) {
+  .admin-main { width: min(100% - 28px, 980px); padding: 40px 0 70px; }
+  .admin-login { padding: 25px; }
+  .dashboard-heading { align-items: flex-start; flex-direction: column; }
+  .project-editor { padding: 20px; }
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid .wide { grid-column: auto; }
+  .managed-item { align-items: flex-start; flex-direction: column; }
+}
